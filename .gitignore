@@ -4,4 +4,8 @@ dist
 *.local
 assets_cv/
 _cv_tmp.pdf
-
+suivi_candidatures.xlsx
+*.mp4
+_frames/
+lm last.docx
+lm_lamarana.pdf

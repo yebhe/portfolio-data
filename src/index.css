@@ -49,7 +49,7 @@ body {
 }
 
 section {
-  padding: 96px 0;
+  padding: 120px 0;
 }
 
 .section-label {
@@ -373,12 +373,12 @@ section {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--bg-soft);
-  padding: 40px 0;
+  padding: 48px 0;
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 24px;
 }
 
@@ -466,9 +466,39 @@ section {
 
 /* ---------- skills ---------- */
 
-.skills-grid {
+.skills-columns {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.skills-col-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-col-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+.skills-col-cards {
+  display: grid;
   gap: 24px;
 }
 
@@ -523,6 +553,35 @@ section {
 }
 
 /* ---------- projects ---------- */
+
+.project-group {
+  margin-bottom: 56px;
+}
+
+.project-group:last-child {
+  margin-bottom: 0;
+}
+
+.project-group-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.project-group-title svg {
+  color: var(--accent);
+}
+
+.project-group-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
 
 .projects-grid {
   display: grid;
@@ -938,8 +997,9 @@ footer span {
     grid-template-columns: 1fr;
   }
 
-  .skills-grid {
+  .skills-columns {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
 
   .projects-grid {
@@ -982,7 +1042,7 @@ footer span {
   }
 
   section {
-    padding: 64px 0;
+    padding: 80px 0;
   }
 }
 

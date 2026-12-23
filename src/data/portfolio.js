@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Mamadou Lamarana Diallo',
   role: 'Data Analyst',
-  tagline: 'Power BI · SQL · Excel · Python',
+  tagline: 'Power BI · SQL · Python (pandas) · Excel',
   availability: 'Alternance ou stage alterné — Data Analyst',
   bio: "En Bachelor 3 « Data, IA & Développement » à l'IPSSI Lyon, je recherche une alternance ou un stage alterné pouvant aller jusqu'à 1 an (rythme : 3 semaines entreprise / 1 semaine école), disponible immédiatement et mobile sur toute la France. Je conçois des modèles en étoile et en constellation, j'écris des mesures DAX avancées et je transforme des données brutes en tableaux de bord décisionnels.",
   email: '1lamarana.mamadou@gmail.com',
@@ -15,7 +15,7 @@ export const profile = {
 export const stats = [
   { value: '4', label: 'Dashboards Power BI' },
   { value: '430+', label: 'Mesures DAX écrites' },
-  { value: '4', label: 'Modèles étoile / constellation' },
+  { value: '2', label: 'Sites en production' },
   { value: '250k', label: 'Doublons détectés' },
 ]
 
@@ -33,6 +33,7 @@ export const projects = [
     tags: ['Power BI', 'DAX', 'Power Query', 'Power Pivot', 'Modélisation'],
     image: './projects/sc.png',
     repo: 'https://github.com/yebhe/supply-chain-powerbi',
+    category: 'data',
     featured: true,
   },
   {
@@ -48,6 +49,7 @@ export const projects = [
     tags: ['Power BI', 'DAX', 'Data Quality', 'Finance'],
     image: './projects/bank.png',
     repo: 'https://github.com/yebhe/pret-bancaire-powerbi',
+    category: 'data',
     featured: true,
   },
   {
@@ -63,6 +65,7 @@ export const projects = [
     tags: ['Power BI', 'DAX', 'Star Schema', 'KPI'],
     image: './projects/ecom.png',
     repo: 'https://github.com/yebhe/ecommerce-powerbi',
+    category: 'data',
     featured: true,
   },
   {
@@ -78,6 +81,7 @@ export const projects = [
     tags: ['Power BI', 'DAX', 'RH', 'Data Quality'],
     image: './projects/rh.png',
     repo: 'https://github.com/yebhe/ressource-humaine-powerbi',
+    category: 'data',
     featured: false,
   },
   {
@@ -91,8 +95,27 @@ export const projects = [
       'Déploiement VPS OVH : PostgreSQL, Nginx, Gunicorn',
     ],
     tags: ['Django', 'Vue.js', 'PostgreSQL', 'Nginx', 'JWT'],
+    image: './projects/digitalcar.png',
     link: 'https://digitalcartech.fr/',
     badge: 'En production',
+    category: 'dev',
+    featured: true,
+  },
+  {
+    title: 'BissauJogo — Réservation de terrain',
+    subtitle: 'React · Django REST · Site en production',
+    description:
+      "Plateforme de réservation de terrains de football synthétiques à Bissau : choix du terrain, de la date et du créneau en quelques clics — confirmation et reçu PDF envoyés automatiquement par email.",
+    highlights: [
+      'Disponibilités en temps réel, réservation en ligne',
+      'Reçu PDF généré et envoyé automatiquement par email',
+      'Interface bilingue PT / FR',
+    ],
+    tags: ['React', 'Django REST', 'API REST', 'Nginx', 'PDF'],
+    image: './projects/bissaujogo.png',
+    link: 'https://bissaujogo.com/',
+    badge: 'En production',
+    category: 'dev',
     featured: true,
   },
   {
@@ -108,35 +131,53 @@ export const projects = [
     tags: ['Django REST', 'React', 'Docker', 'PostgreSQL', 'PWA'],
     image: './projects/gc.png',
     repo: 'https://github.com/yebhe/gestion_commerciale',
+    category: 'dev',
     featured: false,
   },
 ]
 
 export const skills = [
   {
-    group: 'Data & BI',
-    items: [
-      'Power BI — DAX, Power Query, dashboards',
-      'SQL — jointures, CTE, agrégations',
-      'Excel — Power Pivot, tableaux de bord',
+    category: 'Data & BI',
+    groups: [
+      {
+        group: 'BI & Reporting',
+        items: [
+          'Power BI — DAX, Power Query, dashboards',
+          'Excel — Power Pivot, tableaux de bord',
+          'SQL — jointures, CTE, agrégations',
+        ],
+      },
+      {
+        group: 'Modélisation & Analyse',
+        items: [
+          'Schémas en étoile / constellation',
+          'Python data — pandas, NumPy',
+          'KPI, segmentation, analyse N-1',
+          'Data quality & déduplication',
+        ],
+      },
     ],
   },
   {
-    group: 'Modélisation & Analyse',
-    items: [
-      'Schémas en étoile / constellation',
-      'KPI, segmentation, analyse N-1',
-      'Data quality & déduplication',
-      'Bases de données relationnelles',
-    ],
-  },
-  {
-    group: 'Développement',
-    items: [
-      'Python · Django · DRF',
-      'React · JavaScript',
-      'API REST · JWT',
-      'PostgreSQL · Docker · Git',
+    category: 'Développement',
+    groups: [
+      {
+        group: 'Back-end',
+        items: [
+          'Python · Django · DRF',
+          'API REST · JWT',
+          'PostgreSQL · bases relationnelles',
+        ],
+      },
+      {
+        group: 'Front-end & DevOps',
+        items: [
+          'React · Vue.js · JavaScript',
+          'Docker · Nginx · Gunicorn',
+          'Git · déploiement VPS OVH',
+        ],
+      },
     ],
   },
 ]

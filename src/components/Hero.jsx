@@ -86,8 +86,7 @@ export default function Hero() {
           <div className="hero-panel">
             <div className="hero-panel-header">
               <span>
-                <TrendingUp size={14} style={{ verticalAlign: '-2px' }} />{' '}
-                data_portfolio.pbix
+                <TrendingUp size={14} style={{ verticalAlign: '-2px' }} />
               </span>
               <span className="live">
                 <span className="dot" style={{ width: 6, height: 6, borderRadius: '50%', background: 'currentColor', display: 'inline-block' }} />

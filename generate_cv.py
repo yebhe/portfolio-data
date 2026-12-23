@@ -87,7 +87,7 @@ for icon, text, url in [
     ('globe', 'yebhe.github.io/portfolio-data', 'https://yebhe.github.io/portfolio-data'),
 ]:
     sy = side_contact(sy, icon, text, url)
-sy += 4
+sy += 3
 
 sy = side_title(sy, 'Compétences Data')
 sy = side_text(sy, 'Power BI', bold=True)
@@ -97,9 +97,11 @@ sy = side_text(sy, 'SQL', bold=True)
 sy = side_bullet(sy, 'Jointures, CTE, sous-requêtes, agrégations')
 sy = side_text(sy, 'Excel', bold=True)
 sy = side_bullet(sy, 'Power Query, Power Pivot, TCD, indicateurs')
+sy = side_text(sy, 'Python data', bold=True)
+sy = side_bullet(sy, 'pandas, NumPy — nettoyage, analyse')
 sy = side_text(sy, 'Qualité des données', bold=True)
 sy = side_bullet(sy, 'Déduplication, règles de contrôle documentées')
-sy += 4
+sy += 3
 
 sy = side_title(sy, 'Développement')
 for t in [
@@ -110,7 +112,7 @@ for t in [
     'Déploiement : Nginx, Gunicorn, VPS OVH',
 ]:
     sy = side_bullet(sy, t)
-sy += 4
+sy += 3
 
 sy = side_title(sy, 'Certifications')
 for t in [
@@ -119,16 +121,16 @@ for t in [
     'Introduction to Cybersecurity — Cisco (2024)',
 ]:
     sy = side_bullet(sy, t)
-sy += 4
+sy += 3
 
 sy = side_title(sy, 'Langues')
 sy = side_bullet(sy, 'Français — langue maternelle')
 sy = side_bullet(sy, 'Anglais — intermédiaire')
-sy += 4
+sy += 3
 
 sy = side_title(sy, 'Centres d’intérêt')
-for t in ['Dataviz & storytelling', 'Veille BI / IA', 'Sport']:
-    sy = side_bullet(sy, t)
+sy = side_bullet(sy, 'Dataviz & storytelling')
+sy = side_bullet(sy, 'Veille BI / IA · Sport')
 
 # ---------- Colonne principale ----------
 def head(txt, y):
@@ -138,7 +140,7 @@ def head(txt, y):
     pdf.cell(MAIN_W, 6, txt.upper(), new_x='END')
     pdf.set_draw_color(*ACCENT)
     pdf.line(MAIN_X, y + 7, MAIN_X + MAIN_W, y + 7)
-    return y + 10
+    return y + 9.5
 
 def para(y, txt, size=9, color=GREY, style=''):
     pdf.set_xy(MAIN_X, y)
@@ -175,7 +177,7 @@ def entry(y, period, title, org, bullets, org_link=None):
     y += 5.5
     for b in bullets:
         y = bullet(y, b) + 0.6
-    return y + 3.5
+    return y + 3
 
 # En-tête
 pdf.set_xy(MAIN_X, 12)
@@ -185,19 +187,17 @@ pdf.cell(MAIN_W, 8, 'MAMADOU LAMARANA DIALLO', new_x='END')
 pdf.set_xy(MAIN_X, 22)
 pdf.set_font('a', 'B', 11)
 pdf.set_text_color(*ACCENT)
-pdf.cell(MAIN_W, 5.5, 'Data Analyst  |  Power BI · SQL · Excel · Python', new_x='END')
+pdf.cell(MAIN_W, 5.5, 'Data Analyst  |  Power BI · SQL · Python (pandas) · Excel', new_x='END')
 y = 33
 
 # Profil
 y = head('Profil', y)
 y = para(y,
-    "Data Analyst, en Bachelor 3 à l'IPSSI Lyon — en recherche d'alternance ou de "
-    "stage alterné au même rythme (3 semaines entreprise / 1 semaine école) à partir "
-    "d'octobre 2026, mobile sur toute la France. "
-    "Double compétence data + développement : je conçois des modèles "
-    "en étoile et en constellation, j'écris des mesures DAX avancées (470+ mesures sur "
-    "4 dashboards complets) et je développe les applications autour (Django, React, "
-    "PostgreSQL, Docker).") + 4
+    "Data Analyst en Bachelor 3 à l'IPSSI Lyon — recherche alternance / stage "
+    "alterné (3 sem. entreprise / 1 sem. école) dès octobre 2026, mobile France "
+    "entière. Double compétence data + dev : modèles en étoile / constellation, "
+    "mesures DAX avancées (470+ sur 4 dashboards) et applications autour "
+    "(Django, React, PostgreSQL, Docker).") + 3
 
 # Projets data
 y = head('Projets Data — Power BI', y)
@@ -223,17 +223,24 @@ y = entry(y, '2025 — Stage 2 mois',
     [
         "Application de gestion des procédures internes : dashboard admin Django / "
         "Vue.js avec workflow d'approbation (approuvé / rejeté / en attente)",
-        "Authentification JWT, mots de passe temporaires, envoi d'emails OVH",
-        "Déploiement VPS OVH : PostgreSQL, Nginx, Gunicorn",
+        "Auth JWT, mots de passe temporaires, emails OVH — déploiement VPS OVH : "
+        "PostgreSQL, Nginx, Gunicorn — site en production",
     ], org_link='https://digitalcartech.fr/')
+y = entry(y, '2026',
+    'BissauJogo — Réservation de terrain',
+    'bissaujogo.com — site en production',
+    [
+        "Plateforme de réservation de terrains de football synthétiques à Bissau : "
+        "disponibilités en temps réel, confirmation et reçu PDF automatique par email",
+        "Front React + API REST (Django), interface bilingue PT / FR, déploiement Nginx",
+    ], org_link='https://bissaujogo.com/')
 y = entry(y, '2025 — 2026',
     'Gestion Commerciale — SaaS multi-tenant',
     'Projet personnel · github.com/yebhe/gestion_commerciale',
     [
-        "SaaS de gestion de magasins : point de vente (POS), stock, clients, "
-        "fournisseurs et rapports",
-        "PWA offline-first : IndexedDB + file de synchronisation",
-        "API REST Django, front React, conteneurisation Docker",
+        "SaaS de gestion de magasins : POS, stock, clients, fournisseurs, rapports",
+        "PWA offline-first (IndexedDB + file de synchronisation) — API REST Django, "
+        "front React, Docker",
     ], org_link='https://github.com/yebhe/gestion_commerciale')
 
 # Formation
@@ -255,7 +262,7 @@ for period, title, school in [
     pdf.set_font('a', '', 8.5)
     pdf.set_text_color(*GREY)
     pdf.cell(MAIN_W - 33, 4, school, new_x='END')
-    y += 7.5
+    y += 7
 
 pdf.output(os.environ.get('CV_OUT', 'CV_Mamadou_Lamarana_Diallo_Data.pdf'))
 print('OK ->', pdf.page_no(), 'page(s) | bas colonne principale :', round(y, 1), 'mm / 297 | bas sidebar :', round(sy, 1))
