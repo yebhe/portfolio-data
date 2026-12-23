@@ -42,7 +42,7 @@ pdf.set_fill_color(*DARK)
 pdf.rect(SIDEBAR_X, 0, SIDEBAR_W, H, 'F')
 
 # Photo en haut de la sidebar
-PHOTO_W = 30
+PHOTO_W = 28
 _iw, _ih = Image.open('photo.jpg').size
 PHOTO_H = PHOTO_W * _ih / _iw
 pdf.image('photo.jpg', x=SIDEBAR_X + (SIDEBAR_W - PHOTO_W) / 2, y=10, w=PHOTO_W)
@@ -127,8 +127,7 @@ sy = side_bullet(sy, 'Anglais — intermédiaire')
 sy += 3
 
 sy = side_title(sy, 'Centres d’intérêt')
-sy = side_bullet(sy, 'Dataviz & storytelling')
-sy = side_bullet(sy, 'Veille BI / IA · Sport')
+sy = side_bullet(sy, 'Dataviz · veille BI / IA · sport')
 
 # ---------- Colonne principale ----------
 def head(txt, y):
