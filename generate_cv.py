@@ -1,6 +1,7 @@
 # Génère le CV PDF orienté Data — relancer : python generate_cv.py
 import os
 from fpdf import FPDF
+from PIL import Image
 
 ICONS = {
     'pin': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
@@ -40,6 +41,13 @@ pdf.add_page()
 pdf.set_fill_color(*DARK)
 pdf.rect(SIDEBAR_X, 0, SIDEBAR_W, H, 'F')
 
+# Photo en haut de la sidebar
+PHOTO_W = 30
+_iw, _ih = Image.open('photo.jpg').size
+PHOTO_H = PHOTO_W * _ih / _iw
+pdf.image('photo.jpg', x=SIDEBAR_X + (SIDEBAR_W - PHOTO_W) / 2, y=10, w=PHOTO_W)
+sy = 10 + PHOTO_H + 6
+
 def side_title(y, txt):
     pdf.set_xy(SIDEBAR_X + 8, y)
     pdf.set_font('a', 'B', 10)
@@ -76,7 +84,6 @@ def side_contact(y, icon, text, url=None):
     pdf.multi_cell(SIDEBAR_W - 20.8, 4, content, align='L', markdown=True)
     return pdf.get_y() + 1.6
 
-sy = 14
 sy = side_title(sy, 'Contact')
 for icon, text, url in [
     ('pin', 'Lyon — mobile France', None),
@@ -110,15 +117,6 @@ for t in [
     'API REST · JWT',
     'PostgreSQL · Docker · Git',
     'Déploiement : Nginx, Gunicorn, VPS OVH',
-]:
-    sy = side_bullet(sy, t)
-sy += 3
-
-sy = side_title(sy, 'Certifications')
-for t in [
-    'AWS Academy Cloud Foundations (2024)',
-    'Python Essentials 1 & 2 — Cisco (2024)',
-    'Introduction to Cybersecurity — Cisco (2024)',
 ]:
     sy = side_bullet(sy, t)
 sy += 3
