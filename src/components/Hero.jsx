@@ -1,53 +1,5 @@
-import { ArrowRight, FileDown, TrendingUp } from 'lucide-react'
+import { ArrowRight, FileDown } from 'lucide-react'
 import { profile, stats } from '../data/portfolio.js'
-
-function HeroChart() {
-  // Courbe décorative style "dashboard" pour le panneau du hero
-  const points = [38, 52, 44, 68, 58, 78, 72, 92, 84, 104, 96, 118]
-  const max = Math.max(...points)
-  const w = 400
-  const h = 160
-  const coords = points
-    .map((p, i) => `${(i / (points.length - 1)) * w},${h - (p / max) * h}`)
-    .join(' ')
-
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label="Graphique décoratif">
-      <defs>
-        <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.3" />
-          <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {[0.25, 0.5, 0.75].map((r) => (
-        <line
-          key={r}
-          x1="0"
-          y1={h * r}
-          x2={w}
-          y2={h * r}
-          stroke="#232d47"
-          strokeDasharray="4 4"
-        />
-      ))}
-      <polygon points={`0,${h} ${coords} ${w},${h}`} fill="url(#areaFill)" />
-      <polyline
-        points={coords}
-        fill="none"
-        stroke="#22d3ee"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-      <circle
-        cx={w}
-        cy={h - (points[points.length - 1] / max) * h}
-        r="4"
-        fill="#22d3ee"
-      />
-    </svg>
-  )
-}
 
 export default function Hero() {
   return (
@@ -83,30 +35,14 @@ export default function Hero() {
               </a>
             </div>
           </div>
-          <div className="hero-panel">
-            <div className="hero-panel-header">
-              <span>
-                <TrendingUp size={14} style={{ verticalAlign: '-2px' }} />
-              </span>
-              <span className="live">
-                <span className="dot" style={{ width: 6, height: 6, borderRadius: '50%', background: 'currentColor', display: 'inline-block' }} />
-                LIVE
-              </span>
-            </div>
-            <HeroChart />
-            <div className="hero-panel-footer">
-              <div className="mini-kpi">
-                <div className="v">430+</div>
-                <div className="l">Mesures DAX</div>
-              </div>
-              <div className="mini-kpi">
-                <div className="v">★</div>
-                <div className="l">4 modèles</div>
-              </div>
-              <div className="mini-kpi">
-                <div className="v">N-1</div>
-                <div className="l">Comparaisons</div>
-              </div>
+          <div className="hero-photo">
+            <img
+              src="./photo.jpg"
+              alt={`Portrait de ${profile.name}`}
+            />
+            <div className="hero-photo-tag">
+              <span className="dot" />
+              {profile.role}
             </div>
           </div>
         </div>

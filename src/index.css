@@ -307,64 +307,53 @@ section {
   transform: translateY(-2px);
 }
 
-/* hero chart panel */
+/* hero photo */
 
-.hero-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+.hero-photo {
+  position: relative;
+  justify-self: center;
+  width: min(340px, 85%);
+  padding: 3px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-radius: 22px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 80px rgba(34, 211, 238, 0.12);
 }
 
-.hero-panel-header {
-  display: flex;
-  justify-content: space-between;
+.hero-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 19px;
+}
+
+.hero-photo-tag {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
   align-items: center;
-  margin-bottom: 16px;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.hero-panel-header .live {
-  color: var(--green);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.hero-panel svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.hero-panel-footer {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-
-.mini-kpi {
-  text-align: center;
-}
-
-.mini-kpi .v {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.1rem;
   color: var(--text);
+  background: rgba(15, 21, 38, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  padding: 7px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
-.mini-kpi .l {
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.hero-photo-tag .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
 }
 
 /* stats bar */
@@ -988,8 +977,8 @@ footer span {
     gap: 48px;
   }
 
-  .hero-panel {
-    max-width: 480px;
+  .hero-photo {
+    width: min(300px, 80%);
   }
 
   .about-grid,
