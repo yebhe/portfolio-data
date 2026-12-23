@@ -144,6 +144,7 @@ export const skills = [
         group: 'BI & Reporting',
         items: [
           'Power BI — DAX, Power Query, dashboards',
+          'Power BI Service — RLS, actualisation planifiée, workspaces',
           'Excel — Power Pivot, tableaux de bord',
           'SQL — jointures, CTE, agrégations',
         ],
@@ -153,6 +154,7 @@ export const skills = [
         items: [
           'Schémas en étoile / constellation',
           'Python data — pandas, NumPy',
+          'RLS — rôles et règles de sécurité',
           'KPI, segmentation, analyse N-1',
           'Data quality & déduplication',
         ],
