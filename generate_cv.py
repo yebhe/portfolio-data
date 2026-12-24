@@ -214,7 +214,7 @@ y = entry(y, '2025 — 2026',
 
 # Expérience
 y = head('Expérience', y)
-y = entry(y, '2025 · Stage — 2 mois',
+y = entry(y, '2025 · Stage — 3 mois',
     'Développeur Fullstack',
     'Digital Car — digitalcartech.fr',
     [

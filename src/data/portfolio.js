@@ -199,7 +199,7 @@ export const experience = [
   {
     period: '2025',
     title: 'Développeur Fullstack — Stage',
-    company: 'Digital Car · 2 mois · digitalcartech.fr',
+    company: 'Digital Car · 3 mois · digitalcartech.fr',
     points: [
       "Application d'optimisation de la gestion des procédures internes (PDF) d'une entreprise du secteur automobile",
       "Dashboard admin Django / Vue.js avec workflow d'approbation (approuvé / rejeté / en attente)",
