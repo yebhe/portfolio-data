@@ -214,7 +214,7 @@ y = entry(y, '2025 — 2026',
 
 # Expérience
 y = head('Expérience', y)
-y = entry(y, '2025 — Stage 2 mois',
+y = entry(y, '2025 · Stage — 2 mois',
     'Développeur Fullstack',
     'Digital Car — digitalcartech.fr',
     [
@@ -231,13 +231,13 @@ y = entry(y, '2026',
         "disponibilités en temps réel, confirmation et reçu PDF automatique par email",
         "Front React + API REST (Django), bilingue PT / FR, Nginx",
     ], org_link='https://bissaujogo.com/')
-y = entry(y, 'Sept. 2025 — Janv. 2026',
+y = entry(y, 'Janv. 2026 — Sept. 2026 · 9 mois',
     'Opérateur de production',
     'Elis Poulard — Nanterre',
     [
         "Production industrielle de linge : cadence, qualité, procédures",
     ])
-y = entry(y, 'Févr. 2024 — Déc. 2026',
+y = entry(y, 'Févr. 2024 — Déc. 2026 · 2 ans 10 mois',
     'Auditeur Enquêteur',
     'RGIS — Paris',
     [
