@@ -262,5 +262,13 @@ for period, title, school in [
     pdf.cell(MAIN_W - 33, 4, school, new_x='END')
     y += 7
 
+# Mention optionnelle en bas à droite (ex : ODD demandé par une offre)
+foot = os.environ.get('CV_FOOT')
+if foot:
+    pdf.set_font('a', 'B', 9)
+    pdf.set_text_color(200, 210, 220)
+    pdf.set_xy(SIDEBAR_X, H - 12)
+    pdf.cell(SIDEBAR_W - 8, 5, foot, align='R')
+
 pdf.output(os.environ.get('CV_OUT', 'CV_Mamadou_Lamarana_Diallo_Data.pdf'))
 print('OK ->', pdf.page_no(), 'page(s) | bas colonne principale :', round(y, 1), 'mm / 297 | bas sidebar :', round(sy, 1))
