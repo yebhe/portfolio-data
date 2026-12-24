@@ -191,11 +191,11 @@ y = 33
 # Profil
 y = head('Profil', y)
 y = para(y,
-    "Data Analyst en Bachelor 3 à l'IPSSI Lyon — recherche alternance / stage "
-    "alterné (3 sem. entreprise / 1 sem. école) dès octobre 2026, mobile France "
-    "entière. Double compétence data + dev : modèles en étoile / constellation, "
-    "mesures DAX avancées (470+ sur 4 dashboards) et applications autour "
-    "(Django, React, PostgreSQL, Docker).") + 3
+    "Étudiant en Bachelor 3 « Data, IA & Développement » à l'IPSSI Lyon — "
+    "recherche alternance (12-36 mois, 3 sem. entreprise / 1 sem. école), "
+    "disponible dès maintenant, mobile France entière. Double compétence data + "
+    "dev : modèles en étoile / constellation, DAX avancé (470+ mesures), "
+    "2 sites web en production.") + 3
 
 # Projets data
 y = head('Projets Data — Power BI', y)
@@ -203,12 +203,11 @@ y = entry(y, '2025 — 2026',
     'Dashboards décisionnels end-to-end',
     '4 projets complets — github.com/yebhe',
     [
-        "Supply Chain : pilotage ventes, production, stock, achats, livraisons — modèle "
-        "en constellation, ~150 mesures DAX, drill-through + version Excel (Power Query, Power Pivot)",
+        "Supply Chain : ventes, production, stock, achats — constellation, ~150 "
+        "mesures DAX, drill-through + version Excel (Power Query, Power Pivot)",
         "Prêts bancaires : constellation 3 faits / 7 dimensions, 123 mesures DAX, "
         "comparaison N-1, détection de 250 000 doublons, contrôles qualité documentés",
-        "E-commerce : modèle en étoile, 98 mesures DAX, analyse rétention / churn, "
-        "produits, pays et moyens de paiement",
+        "E-commerce : étoile, 98 mesures DAX, rétention / churn, produits, paiements",
         "Ressources Humaines : effectifs, attrition, recrutement, rémunération — "
         "DAX avancé et contrôles qualité intégrés",
     ], org_link='https://github.com/yebhe?tab=repositories')
@@ -226,20 +225,24 @@ y = entry(y, '2025 — Stage 2 mois',
     ], org_link='https://digitalcartech.fr/')
 y = entry(y, '2026',
     'BissauJogo — Réservation de terrain',
-    'bissaujogo.com — site en production',
+    'Projet pour un particulier — bissaujogo.com, site en production',
     [
         "Plateforme de réservation de terrains de football synthétiques à Bissau : "
         "disponibilités en temps réel, confirmation et reçu PDF automatique par email",
-        "Front React + API REST (Django), interface bilingue PT / FR, déploiement Nginx",
+        "Front React + API REST (Django), bilingue PT / FR, Nginx",
     ], org_link='https://bissaujogo.com/')
-y = entry(y, '2025 — 2026',
-    'Gestion Commerciale — SaaS multi-tenant',
-    'Projet personnel · github.com/yebhe/gestion_commerciale',
+y = entry(y, 'Sept. 2025 — Janv. 2026',
+    'Opérateur de production',
+    'Elis Poulard — Nanterre',
     [
-        "SaaS de gestion de magasins : POS, stock, clients, fournisseurs, rapports",
-        "PWA offline-first (IndexedDB + file de synchronisation) — API REST Django, "
-        "front React, Docker",
-    ], org_link='https://github.com/yebhe/gestion_commerciale')
+        "Production industrielle de linge : cadence, qualité, procédures",
+    ])
+y = entry(y, 'Févr. 2024 — Déc. 2026',
+    'Auditeur Enquêteur',
+    'RGIS — Paris',
+    [
+        "Comptages et audits de stock — rigueur, rapidité, fiabilité",
+    ])
 
 # Formation
 y = head('Formation', y)
