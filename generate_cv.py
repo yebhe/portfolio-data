@@ -86,7 +86,7 @@ def side_contact(y, icon, text, url=None):
 
 sy = side_title(sy, 'Contact')
 for icon, text, url in [
-    ('pin', 'Lyon — mobile France', None),
+    ('pin', 'Lyon, France', None),
     ('mail', '1lamarana.mamadou@gmail.com', 'mailto:1lamarana.mamadou@gmail.com'),
     ('phone', '+33 7 45 52 33 12', 'tel:+33745523312'),
     ('linkedin', 'linkedin.com/in/yebhe', 'https://www.linkedin.com/in/yebhe'),
@@ -192,8 +192,8 @@ y = 33
 y = head('Profil', y)
 y = para(y,
     "Étudiant en Bachelor 3 « Data, IA & Développement » à l'IPSSI Lyon — "
-    "recherche alternance (12-36 mois, 3 sem. entreprise / 1 sem. école), "
-    "disponible dès maintenant, mobile France entière. Double compétence data + "
+    "recherche alternance (3 sem. entreprise / 1 sem. école), disponible dès "
+    "maintenant. Double compétence data + "
     "dev : modèles en étoile / constellation, DAX avancé (470+ mesures), "
     "2 sites web en production.") + 3
 
